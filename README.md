@@ -14,6 +14,8 @@
 
 ![Mô hình phần cứng thực tế Digilent Arty A7-35T kết nối mạch mở rộng Pmod](docs/images/02_real_hardware.png)
 
+> 🎬 **Video demo vận hành thực tế trên bo mạch Arty A7-35T & mạch mở rộng Pmod:** [Xem video `docs/video/demo_elevator_hw.mp4`](docs/video/demo_elevator_hw.mp4)
+
 ### 1.3. Bảng ánh xạ chân vật lý và linh kiện vào/ra
 
 | Nhóm ngoại vi | Ký hiệu / Cổng | Chân FPGA (`XC7A35T`) | Mức tích cực / Ghi chú | Chức năng trong hệ thống |
@@ -94,7 +96,9 @@ arty-a7-elevator-ip-soc/
 ├── README.md                              # Tài liệu kỹ thuật đầy đủ
 ├── .gitignore                             # Quy tắc loại trừ file build Vivado & Vitis
 ├── docs/
-│   └── images/                            # Sơ đồ phần cứng, kiến trúc SoC, FSM, waveform & ảnh mạch thật
+│   ├── images/                            # 11 hình ảnh minh họa (sơ đồ phần cứng, SoC, FSM, 2 ảnh waveform & ảnh mạch thật)
+│   └── video/
+│       └── demo_elevator_hw.mp4           # Video quay thực tế hệ thống vận hành trên Arty A7-35T & LED ma trận 8×8
 ├── hardware/
 │   ├── ip_repo/
 │   │   └── elevator_ip_1_0/               # Gói Custom IP chuẩn IP-XACT sẵn sàng add vào Vivado IP Catalog
@@ -148,7 +152,9 @@ Chương trình điều khiển được thiết kế theo vòng lặp siêu chu
 
 Toàn bộ **6/6 kịch bản RTL** (di chuyển đơn, lập lịch LOOK đa yêu cầu, khóa liên động vật cản/quá tải, lọc lệnh biên, dừng khẩn cấp bảo toàn hàng đợi, Soft Reset) và **10/10 ca kiểm thử nghiệm thu phần cứng** đều đạt `PASS`.
 
-![Dạng sóng mô phỏng hành vi lõi elevator_core trên Vivado XSIM](docs/images/09_xsim_waveform.png)
+![Dạng sóng mô phỏng hành vi lõi elevator_core — nửa trên (Test 1 và Test 2)](docs/images/09_xsim_waveform.png)
+
+![Dạng sóng mô phỏng hành vi lõi elevator_core — nửa dưới (hàng đợi, err_cnt = 0 và stop_log)](docs/images/09b_xsim_waveform_lower.png)
 
 ![Kết quả giám sát vận hành thực tế trên Vitis Serial Terminal COM10](docs/images/10_uart_terminal.png)
 
