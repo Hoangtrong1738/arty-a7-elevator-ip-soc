@@ -19,6 +19,30 @@ module tb_elevator_core;
     wire       moving, door_blocked, arrived_pulse;
     wire [3:0] cab_req_q, hall_up_q, hall_down_q;
 
+    // Chuoi ASCII giup doc truc quan tren XSIM (chuot phai -> Radix -> ASCII)
+    reg [8*8-1:0] fsm_str, dir_str, door_str;
+    always @(*) begin
+        case (fsm_state)
+            3'd0:    fsm_str = "IDLE    ";
+            3'd1:    fsm_str = "MOVE_UP ";
+            3'd2:    fsm_str = "MOVE_DN ";
+            3'd3:    fsm_str = "DOOR    ";
+            3'd4:    fsm_str = "EMERG   ";
+            default: fsm_str = "UNKNOWN ";
+        endcase
+        case (direction)
+            2'd1:    dir_str = "UP      ";
+            2'd2:    dir_str = "DOWN    ";
+            default: dir_str = "IDLE    ";
+        endcase
+        case (door_state)
+            2'd0:    door_str = "CLOSED  ";
+            2'd1:    door_str = "OPENING ";
+            2'd2:    door_str = "OPEN    ";
+            default: door_str = "CLOSING ";
+        endcase
+    end
+
     integer err_cnt, test_num, wait_cnt;
     reg [1:0] stop_log [0:7];
     integer   stop_idx;
