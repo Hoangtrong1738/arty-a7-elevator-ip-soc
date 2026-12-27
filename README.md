@@ -20,7 +20,7 @@
 > [![Video Demo Hệ thống Thang máy 4 tầng trên Arty A7-35T](https://img.youtube.com/vi/SOqTzlb8sJo/hqdefault.jpg)](https://youtu.be/SOqTzlb8sJo)
 >
 > 🎬 **Video Demo Thực Tế (YouTube):** https://youtu.be/SOqTzlb8sJo  
-> 📄 **Báo cáo chi tiết (PDF):** [Xem báo cáo `docs/Bao_Cao_Thiet_Ke_He_Thong_Nhung_Elevator_IP.pdf`](docs/Bao_Cao_Thiet_Ke_He_Thong_Nhung_Elevator_IP.pdf)
+> 📄 **Báo cáo chi tiết (PDF):** [Xem báo cáo `docs/Thiết kế hệ thống nhúng.pdf`](docs/Thi%E1%BA%BFt%20k%E1%BA%BF%20h%E1%BB%87%20th%E1%BB%91ng%20nh%C3%BAng.pdf)
 
 ### 1.3. Bảng ánh xạ chân vật lý và linh kiện vào/ra
 
@@ -102,7 +102,7 @@ arty-a7-elevator-ip-soc/
 ├── README.md                              # Tài liệu kỹ thuật đầy đủ
 ├── .gitignore                             # Quy tắc loại trừ file build Vivado & Vitis
 ├── docs/
-│   ├── Bao_Cao_Thiet_Ke_He_Thong_Nhung_Elevator_IP.pdf  # Báo cáo chi tiết đồ án (PDF biên dịch từ LaTeX)
+│   ├── Thiết kế hệ thống nhúng.pdf        # Báo cáo chi tiết đồ án (PDF biên dịch từ LaTeX)
 │   └── images/                            # 11 hình ảnh minh họa (sơ đồ phần cứng, SoC, FSM, 2 ảnh waveform & ảnh mạch thật)
 ├── hardware/
 │   ├── ip_repo/
