@@ -10,11 +10,17 @@
 
 ![Sơ đồ nguyên lý đấu nối phần cứng Arty A7-35T và mạch mở rộng Pmod JA, JB, JC](docs/images/01_hardware_wiring.png)
 
-### 1.2. Mô hình phần cứng chạy thực tế
+### 1.2. Mô hình phần cứng chạy thực tế & Video Demo
 
 ![Mô hình phần cứng thực tế Digilent Arty A7-35T kết nối mạch mở rộng Pmod](docs/images/02_real_hardware.png)
 
-> 🎬 **Video demo vận hành thực tế trên bo mạch Arty A7-35T & mạch mở rộng Pmod:** [Xem video `docs/video/demo_elevator_hw.mp4`](docs/video/demo_elevator_hw.mp4)
+#### 🎬 Video Demo vận hành thực tế trên YouTube
+> **Bấm vào ảnh hoặc đường dẫn bên dưới để xem video demo trực tiếp trên YouTube:**
+>
+> [![Video Demo Hệ thống Thang máy 4 tầng trên Arty A7-35T](https://img.youtube.com/vi/SOqTzlb8sJo/hqdefault.jpg)](https://youtu.be/SOqTzlb8sJo)
+>
+> 🎬 **Video Demo Thực Tế (YouTube):** https://youtu.be/SOqTzlb8sJo  
+> 📄 **Báo cáo chi tiết (PDF):** [Xem báo cáo `docs/Bao_Cao_Thiet_Ke_He_Thong_Nhung_Elevator_IP.pdf`](docs/Bao_Cao_Thiet_Ke_He_Thong_Nhung_Elevator_IP.pdf)
 
 ### 1.3. Bảng ánh xạ chân vật lý và linh kiện vào/ra
 
@@ -96,9 +102,8 @@ arty-a7-elevator-ip-soc/
 ├── README.md                              # Tài liệu kỹ thuật đầy đủ
 ├── .gitignore                             # Quy tắc loại trừ file build Vivado & Vitis
 ├── docs/
-│   ├── images/                            # 11 hình ảnh minh họa (sơ đồ phần cứng, SoC, FSM, 2 ảnh waveform & ảnh mạch thật)
-│   └── video/
-│       └── demo_elevator_hw.mp4           # Video quay thực tế hệ thống vận hành trên Arty A7-35T & LED ma trận 8×8
+│   ├── Bao_Cao_Thiet_Ke_He_Thong_Nhung_Elevator_IP.pdf  # Báo cáo chi tiết đồ án (PDF biên dịch từ LaTeX)
+│   └── images/                            # 11 hình ảnh minh họa (sơ đồ phần cứng, SoC, FSM, 2 ảnh waveform & ảnh mạch thật)
 ├── hardware/
 │   ├── ip_repo/
 │   │   └── elevator_ip_1_0/               # Gói Custom IP chuẩn IP-XACT sẵn sàng add vào Vivado IP Catalog
@@ -110,7 +115,10 @@ arty-a7-elevator-ip-soc/
 │   ├── constraints/
 │   │   └── pmod_ext_io.xdc                # Ràng buộc chân vật lý Pmod JA (PULLUP), JB, JC
 │   └── sim/
-│       ├── tb_elevator_core.v             # Testbench kiểm chứng cấp lõi RTL (6 kịch bản tự động)
+│       ├── tb_elev_queue.v                # Testbench đơn vị khối hàng đợi (5/5 PASS)
+│       ├── tb_elev_scheduler.v            # Testbench đơn vị bộ lập lịch LOOK (6/6 PASS)
+│       ├── tb_elev_door.v                 # Testbench đơn vị khối cửa & an toàn (4/4 PASS)
+│       ├── tb_elevator_core.v             # Testbench tích hợp cấp lõi RTL (6/6 PASS)
 │       └── tb_elevator_ip.v               # Testbench kiểm chứng cấp giao diện AXI4-Lite
 └── firmware/
     └── vitis_app/
